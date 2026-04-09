@@ -361,16 +361,7 @@ namespace BililiveRecorder.Core.Recording
 
             if (url_infos_without_mcdn.Length == 0)
             {
-                if (gotoCount == 0)
-                {
-                    gotoCount += 1;
-                    codecItems = await this.apiClient.GetCodecItemInStreamUrlAsync(roomid: roomid, qn: selectedCodecQn.Qn).ConfigureAwait(false);
-                    goto match_qn_success;
-                }
-                else
-                {
-                    throw new Exception("no url_infos_without_mcdn");
-                }
+                url_infos_without_mcdn = url_infos.Where(x => !x.Host.Contains(".mcdn.") && (x.Host.Contains("//cn-js") || x.Host.Contains("//ec-js"))).ToArray();
             }
 
             var url_info = url_infos_without_mcdn.Length != 0
