@@ -284,6 +284,7 @@ namespace BililiveRecorder.Core.Recording
         protected async Task<(string url, StreamCodecQn codecQn)> FetchStreamUrlAsync(int roomid)
         {
             var allowedQn = ParseAllowedQn(this.room.RoomConfig.RecordingQuality);
+            var gotoCount = 0;
 
             // 优先使用用户脚本获取直播流地址
             if (this.userScriptRunner.CallOnFetchStreamUrl(this.logger, roomid, allowedQn) is { } urlFromScript)
@@ -360,7 +361,16 @@ namespace BililiveRecorder.Core.Recording
 
             if (url_infos_without_mcdn.Length == 0)
             {
-                throw new Exception("no url_infos_without_mcdn");
+                if (gotoCount == 0)
+                {
+                    gotoCount += 1;
+                    codecItems = await this.apiClient.GetCodecItemInStreamUrlAsync(roomid: roomid, qn: selectedCodecQn.Qn).ConfigureAwait(false);
+                    goto match_qn_success;
+                }
+                else
+                {
+                    throw new Exception("no url_info");
+                }
             }
 
             var url_info = url_infos_without_mcdn.Length != 0
