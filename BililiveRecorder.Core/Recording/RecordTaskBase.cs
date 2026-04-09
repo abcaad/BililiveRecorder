@@ -369,7 +369,7 @@ namespace BililiveRecorder.Core.Recording
                 }
                 else
                 {
-                    throw new Exception("no url_info");
+                    throw new Exception("no url_infos_without_mcdn");
                 }
             }
 
