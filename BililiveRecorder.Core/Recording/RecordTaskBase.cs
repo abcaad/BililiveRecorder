@@ -356,7 +356,12 @@ namespace BililiveRecorder.Core.Recording
                 throw new Exception("no url_info");
 
             // https:// xy0x0x0x0xy.mcdn.bilivideo.cn:486
-            var url_infos_without_mcdn = url_infos.Where(x => !x.Host.Contains(".mcdn.")).ToArray();
+            var url_infos_without_mcdn = url_infos.Where(x => !x.Host.Contains(".mcdn.") && !x.Host.Contains("//cn-") && !x.Host.Contains("//ec-")).ToArray();
+
+            if (url_infos_without_mcdn.Length == 0)
+            {
+                throw new Exception("no url_infos_without_mcdn");
+            }
 
             var url_info = url_infos_without_mcdn.Length != 0
                 ? url_infos_without_mcdn[this.random.Next(url_infos_without_mcdn.Length)]
